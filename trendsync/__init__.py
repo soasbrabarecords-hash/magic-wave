@@ -1,0 +1,1 @@
+"""trendsync package."""

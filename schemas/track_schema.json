@@ -1,0 +1,129 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://trendsync.io/schemas/track.json",
+  "title": "Track",
+  "description": "Normalized music track object that unifies identifiers and metrics from multiple platforms.",
+  "type": "object",
+  "required": ["universal_id", "title", "artist", "last_updated"],
+  "properties": {
+    "universal_id": {
+      "type": "string",
+      "description": "SHA-256 hash generated internally from title + artist to provide a platform-agnostic identifier.",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "title": {
+      "type": "string",
+      "description": "Track title.",
+      "minLength": 1
+    },
+    "artist": {
+      "type": "string",
+      "description": "Primary artist name.",
+      "minLength": 1
+    },
+    "album": {
+      "type": ["string", "null"],
+      "description": "Album or release name.",
+      "default": null
+    },
+    "isrc": {
+      "type": ["string", "null"],
+      "description": "International Standard Recording Code (ISO 3901). Unique identifier for a specific recording.",
+      "pattern": "^[A-Z]{2}[A-Z0-9]{3}[0-9]{7}$",
+      "default": null
+    },
+    "platform_ids": {
+      "type": "object",
+      "description": "Platform-specific identifiers for the track.",
+      "properties": {
+        "spotify_id": {
+          "type": ["string", "null"],
+          "description": "Spotify track URI / base62 ID.",
+          "default": null
+        },
+        "youtube_id": {
+          "type": ["string", "null"],
+          "description": "YouTube video ID (11-character alphanumeric string).",
+          "default": null
+        },
+        "apple_music_id": {
+          "type": ["string", "null"],
+          "description": "Apple Music catalog ID.",
+          "default": null
+        },
+        "deezer_id": {
+          "type": ["string", "null"],
+          "description": "Deezer track ID.",
+          "default": null
+        },
+        "tiktok_sound_id": {
+          "type": ["string", "null"],
+          "description": "TikTok sound/music ID.",
+          "default": null
+        }
+      },
+      "additionalProperties": false
+    },
+    "metrics": {
+      "type": "object",
+      "description": "Raw platform metrics collected at the time of last_updated.",
+      "properties": {
+        "tiktok_mentions": {
+          "type": ["integer", "null"],
+          "description": "Number of TikTok videos using this sound.",
+          "minimum": 0,
+          "default": null
+        },
+        "reels_usage": {
+          "type": ["integer", "null"],
+          "description": "Number of Instagram Reels using this audio.",
+          "minimum": 0,
+          "default": null
+        },
+        "twitter_mentions": {
+          "type": ["integer", "null"],
+          "description": "Number of recent tweets mentioning the track.",
+          "minimum": 0,
+          "default": null
+        },
+        "spotify_streams": {
+          "type": ["integer", "null"],
+          "description": "Total Spotify stream count.",
+          "minimum": 0,
+          "default": null
+        },
+        "youtube_views": {
+          "type": ["integer", "null"],
+          "description": "YouTube official video view count.",
+          "minimum": 0,
+          "default": null
+        },
+        "deezer_fans": {
+          "type": ["integer", "null"],
+          "description": "Number of Deezer fans (users who have added the track to their library).",
+          "minimum": 0,
+          "default": null
+        },
+        "apple_music_plays": {
+          "type": ["integer", "null"],
+          "description": "Apple Music play count (available only via Apple Music for Artists).",
+          "minimum": 0,
+          "default": null
+        }
+      },
+      "additionalProperties": false
+    },
+    "trend_score": {
+      "type": ["number", "null"],
+      "description": "Composite trend score calculated by the RankingEngine using weighted platform metrics.",
+      "minimum": 0.0,
+      "default": null
+    },
+    "last_updated": {
+      "type": "string",
+      "description": "ISO 8601 timestamp of the last data refresh.",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}
